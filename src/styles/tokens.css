@@ -1,0 +1,116 @@
+/* ══════════════════════════════════════════════════════════════════════
+ * DESIGN TOKENS
+ *
+ * Every colour, size and easing curve in the site resolves to one of the
+ * variables below. Change a value here and it updates everywhere at once.
+ *
+ * The light and dark themes are two sets of the SAME variable names, so
+ * no component ever needs to know which theme is active.
+ * ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Type ─────────────────────────────────────────────────────────── */
+  --font-display: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI',
+    system-ui, -apple-system, sans-serif;
+  --font-body: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  /* Fluid type scale — grows with the viewport, no media queries needed */
+  --step--1: clamp(0.78rem, 0.74rem + 0.2vw, 0.88rem);
+  --step-0: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2vw, 3rem);
+  --step-4: clamp(2.4rem, 1.7rem + 3.4vw, 4.5rem);
+  --step-5: clamp(3rem, 1.6rem + 6.6vw, 8rem);
+
+  /* ── Spacing & layout ─────────────────────────────────────────────── */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max-width: 78rem;
+  --section-gap: clamp(5rem, 11vh, 9rem);
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-lg: 26px;
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.5s;
+  --dur-slow: 0.9s;
+
+  /* ── Fixed chrome ─────────────────────────────────────────────────── */
+  --nav-h: 74px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+ * DARK THEME (default)
+ * ══════════════════════════════════════════════════════════════════════ */
+[data-theme='dark'] {
+  --bg: #0a0a0b;
+  --bg-elev: #121214;
+  --bg-elev-2: #1a1a1e;
+  --bg-inverse: #f5f4f1;
+
+  --fg: #f2f1ee;
+  --fg-muted: #9a998f;
+  --fg-subtle: #63625c;
+  --fg-inverse: #0a0a0b;
+
+  --line: rgba(242, 241, 238, 0.13);
+  --line-strong: rgba(242, 241, 238, 0.28);
+
+  --accent: #ff6a3d;
+  --accent-soft: rgba(255, 106, 61, 0.16);
+  --accent-fg: #0a0a0b;
+
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
+  --glow: 0 0 60px -12px rgba(255, 106, 61, 0.45);
+
+  /* Faint grid drawn behind the hero */
+  --grid-line: rgba(242, 241, 238, 0.045);
+  color-scheme: dark;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+ * LIGHT THEME
+ * ══════════════════════════════════════════════════════════════════════ */
+[data-theme='light'] {
+  --bg: #f5f4f1;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eceae4;
+  --bg-inverse: #0a0a0b;
+
+  --fg: #111110;
+  --fg-muted: #5c5b54;
+  --fg-subtle: #8b8a82;
+  --fg-inverse: #f5f4f1;
+
+  --line: rgba(17, 17, 16, 0.14);
+  --line-strong: rgba(17, 17, 16, 0.32);
+
+  --accent: #e83e0c;
+  --accent-soft: rgba(232, 62, 12, 0.12);
+  --accent-fg: #ffffff;
+
+  --shadow: 0 20px 50px -22px rgba(17, 17, 16, 0.28);
+  --glow: 0 0 50px -14px rgba(232, 62, 12, 0.35);
+
+  --grid-line: rgba(17, 17, 16, 0.05);
+  color-scheme: light;
+}
+
+/* Colours cross-fade when the theme is switched, rather than snapping.
+   The `.theme-switching` class is added for the duration of the change so
+   this transition never fires during normal scroll animation. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out),
+    fill 0.45s var(--ease-out) !important;
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ══════════════════════════════════════════════════════════════
+         SEO / SOCIAL SHARING — edit when your details change.
+         (Visible page text lives in src/data/content.js instead.)
+         ══════════════════════════════════════════════════════════════ -->
+    <title>Ajewole Olanrewaju | Full Stack Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Welcome to Ajewole Olanrewaju's portfolio. A full stack developer showcasing projects, skills, and experience in web development, UI/UX design, and more."
+    />
+    <meta name="author" content="Ajewole Olanrewaju" />
+    <!-- One tag, not two media-query ones: the site is light unless the
+         visitor chose dark, so the browser bar must follow the site's
+         theme rather than the OS's. The script below and useTheme.jsx
+         keep `content` in step. -->
+    <meta name="theme-color" content="#ffffff" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Ajewole Olanrewaju | Full Stack Developer Portfolio"
+    />
+    <meta
+      property="og:description"
+      content="Explore Ajewole Olanrewaju's projects, skills, and experience in web development."
+    />
+    <!-- Drop a 1200x630 image at public/assets/preview.png for link previews -->
+    <meta property="og:image" content="./assets/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Ajewole Olanrewaju | Full Stack Developer Portfolio"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore Ajewole Olanrewaju's projects, skills, and experience in web development."
+    />
+    <meta name="twitter:image" content="./assets/preview.png" />
+
+    <!-- Favicons: the preloader cat, reduced to a head-and-ears silhouette
+         so it still reads at 16px. favicon.svg is the source; the .ico and
+         the PNGs are rendered from it, so redraw the SVG and re-render
+         rather than editing the rasters. -->
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="256x256" href="./favicon-256.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Two faces, doing two jobs. Caveat Brush is the hand-lettered
+         display type for the headline — a brush pen with real lower case,
+         which is what carries the drawn-by-hand look rather than the
+         flourishes alone. (Permanent Marker was the first pick and is a
+         better weight match, but it is caps-only: it turned the headline
+         into THINK IT.) Sora stays the workhorse for body copy and
+         UI, where it is quiet and even. The contrast between a hand and a
+         machine is the whole idea; one face doing both jobs is what made
+         the page look defaulted.
+
+         Both in one stylesheet, so it is a single round trip. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded WITHOUT blocking the first paint. A plain
+         `rel="stylesheet"` holds up rendering until Google answers, which
+         on a phone was a large slice of the several seconds before
+         anything appeared. Claiming `media="print"` makes it a low
+         priority, non-blocking fetch; the onload swaps it to `all` the
+         moment it lands. `display=swap` in the URL already meant text drew
+         in the fallback face first, so the only change a visitor sees is
+         that it draws SOONER. The <noscript> keeps it working with
+         JavaScript off. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Sora:wght@100..800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'; this.onload=null;"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Sora:wght@100..800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ANTI-FLASH THEME SCRIPT
+         Runs before first paint so the page never flashes the wrong
+         theme. LIGHT is the default for everyone; dark is used only if
+         the visitor has switched to it with the toggle (saved choice).
+         The OS colour scheme is deliberately NOT consulted.
+         ══════════════════════════════════════════════════════════════ -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('ao-theme') === 'dark') {
+            document.documentElement.classList.add('dark')
+            var m = document.querySelector('meta[name="theme-color"]')
+            if (m) m.setAttribute('content', '#0a0a0a')
+          }
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <!-- The hidden Netlify form that used to live here has been removed.
+         It existed so Netlify could scan the built HTML at deploy time and
+         register the form; the contact form now posts to FormSubmit
+         instead, so it registered a form that would never receive
+         anything. If you switch back to Netlify, restore it — the steps
+         are listed at the top of src/components/ContactForm.jsx. -->
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

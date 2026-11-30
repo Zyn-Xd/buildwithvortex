@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Cat</title>
+  <!-- The preloader cat, reduced to a head-and-ears silhouette. Line art
+       at 16px turns to mush, so this is drawn as solid shapes: the ears
+       and head merge into one mark, and only the eyes and nose are cut
+       back out of it. -->
+  <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
+  <g fill="#ffffff">
+    <path d="M13 26 L16 7 L32 18 Z"/>
+    <path d="M32 18 L48 7 L51 26 Z"/>
+    <circle cx="32" cy="37" r="19"/>
+  </g>
+  <g fill="#0a0a0a">
+    <circle cx="25" cy="34" r="3.2"/>
+    <circle cx="39" cy="34" r="3.2"/>
+    <path d="M28.6 41.5 L35.4 41.5 L32 45.6 Z"/>
+  </g>
+</svg>

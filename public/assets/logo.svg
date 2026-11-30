@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 906 204" width="906" height="204" role="img" aria-label="Ajewole Olanrewaju">
+  <!-- Black artwork on a transparent ground: Nav and Footer apply
+       `dark:invert`, which only flips correctly if nothing here is white.
+
+       Fonts use a websafe stack rather than Sora. An SVG referenced with
+       <img src> is its own document and cannot fetch the page's webfont,
+       so naming Sora here would silently fall back anyway. -->
+  <g fill="#000">
+    <!-- AO monogram -->
+    <text x="4" y="158"
+          font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+          font-size="152" font-weight="900" letter-spacing="-10">AO</text>
+
+    <!-- Ajewole wordmark -->
+    <text x="322" y="152"
+          font-family="Georgia, Times New Roman, serif"
+          font-size="128" font-weight="700" font-style="italic"
+          letter-spacing="-2">Ajewole</text>
+  </g>
+</svg>

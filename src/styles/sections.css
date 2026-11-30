@@ -1,0 +1,750 @@
+/* ══════════════════════════════════════════════════════════════════════
+ * SECTIONS — hero, skills, experience, about, projects, contact, footer
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────
+ * HERO
+ * The whole point here: the headline is visible on load. The artwork
+ * shares the viewport with it instead of pushing it below the fold.
+ * ─────────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  overflow: hidden;
+}
+
+/* Faint graph-paper backdrop, fading out toward the bottom */
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 70% at 50% 35%,
+    #000 30%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  position: relative;
+  z-index: 1;
+  padding-block: 3rem;
+}
+
+.hero__eyebrow {
+  margin-bottom: 1rem;
+}
+
+.hero__title {
+  font-size: var(--step-5);
+  margin-bottom: 1.2rem;
+}
+.hero__name {
+  display: block;
+}
+/* Second line is an outline, which reads well in both themes.
+   Both selectors are needed: the inner span exists during the split-text
+   animation, the bare element is what renders under reduced motion. */
+.hero__name--outline,
+.hero__name--outline .split__inner {
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--fg);
+  paint-order: stroke fill;
+}
+
+.hero__role {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: var(--step-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.hero__role-rotator {
+  display: inline-block;
+  position: relative;
+  height: 1.3em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.hero__role-text {
+  display: inline-block;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hero__based {
+  font-size: var(--step-1);
+  font-weight: 400;
+  color: var(--fg-muted);
+}
+.hero__based strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.hero__intro {
+  max-width: 52ch;
+  color: var(--fg-muted);
+  margin-bottom: 2.2rem;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+/* Artwork column */
+.hero__art-wrap {
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+.hero-art {
+  position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  color: var(--fg);
+}
+.hero-art__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hero-art__glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.16;
+  filter: blur(70px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.8rem;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--fg-subtle);
+  z-index: 2;
+}
+.hero__scroll-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * SKILLS
+ * ─────────────────────────────────────────────────────────────────── */
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(130px, 20vw, 190px), 1fr));
+  gap: clamp(0.8rem, 1.6vw, 1.2rem);
+  list-style: none;
+  perspective: 1200px;
+}
+.skill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  aspect-ratio: 1 / 0.92;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.skill:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.skill__icon {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--fg);
+  transform: translateZ(38px);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.skill:hover .skill__icon {
+  color: var(--accent);
+}
+.skill__name {
+  font-weight: 600;
+  font-size: var(--step--1);
+  text-align: center;
+  transform: translateZ(20px);
+}
+/* Sheen that sweeps across on hover */
+.skill__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--fg) 10%, transparent) 50%,
+    transparent 65%
+  );
+  translate: -100% 0;
+  transition: translate 0.7s var(--ease-out);
+  pointer-events: none;
+}
+.skill:hover .skill__shine {
+  translate: 100% 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * EXPERIENCE
+ * ─────────────────────────────────────────────────────────────────── */
+.experience {
+  background: var(--bg-elev);
+  border-block: 1px solid var(--line);
+}
+.timeline {
+  position: relative;
+  padding-left: clamp(1.6rem, 4vw, 3rem);
+}
+.timeline__rail {
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.timeline__progress {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 50% 0;
+}
+.timeline__list {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
+  list-style: none;
+}
+.role {
+  position: relative;
+}
+.role__node {
+  position: absolute;
+  left: calc(clamp(1.6rem, 4vw, 3rem) * -1 - 6px);
+  top: 1.9rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 4px var(--bg-elev);
+}
+.role__card {
+  padding: clamp(1.3rem, 3vw, 2.1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  transition: border-color var(--dur-fast), transform var(--dur) var(--ease-out);
+}
+.role__card:hover {
+  border-color: var(--line-strong);
+  transform: translateX(6px);
+}
+.role__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.role__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.role__at {
+  color: var(--fg-subtle);
+  font-weight: 400;
+}
+.role__period {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+  white-space: nowrap;
+}
+.role__desc {
+  color: var(--fg-muted);
+  max-width: 68ch;
+}
+.role__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  list-style: none;
+}
+.role__stack li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * ABOUT
+ * ─────────────────────────────────────────────────────────────────── */
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+.about__frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+.about__frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    var(--accent-soft),
+    transparent 65%
+  );
+}
+.about__frame-inner {
+  position: relative;
+  padding: 1.5rem;
+}
+.about__art {
+  width: 100%;
+  height: auto;
+  color: var(--fg);
+}
+.about__heading {
+  margin-bottom: 1.6rem;
+}
+.about__para {
+  color: var(--fg-muted);
+  margin-bottom: 1.1rem;
+  max-width: 62ch;
+}
+
+.stats {
+  display: grid;
+  /* min(120px, 100%) rather than a bare 120px: without it the track
+     floor forces the whole column wider than a narrow phone, which
+     pushes the page sideways. */
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  gap: 1.5rem;
+  margin-top: 2.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.stat__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.stat__label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * PROJECTS — sticky stack
+ *
+ * `isolation: isolate` on the stack is what stops the pinned cards from
+ * painting over the section that follows. That overlap (the black panel
+ * covering the "Contact Me" heading) was a bug on the original site.
+ * ─────────────────────────────────────────────────────────────────── */
+.projects__stack {
+  isolation: isolate;
+  position: relative;
+  z-index: 0;
+  padding-inline: var(--gutter);
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+.project {
+  height: 100vh;
+  position: relative;
+}
+.project__card {
+  position: sticky;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  min-height: min(78vh, 620px);
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  transform-origin: 50% 0;
+  overflow: hidden;
+}
+.project__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 60% at 85% 15%,
+    color-mix(in srgb, var(--accent-project) 16%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.project__body {
+  position: relative;
+  z-index: 1;
+}
+.project__num {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--accent-project);
+  letter-spacing: 0.1em;
+}
+.project__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-block: 0.5rem 0.3rem;
+}
+.project__subtitle {
+  color: var(--accent-project);
+  font-weight: 600;
+  font-size: var(--step-0);
+  margin-bottom: 1rem;
+}
+.project__desc {
+  color: var(--fg-muted);
+  max-width: 46ch;
+}
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+  list-style: none;
+}
+.project__tags li {
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+.project__todo {
+  margin-top: 1.6rem;
+  padding: 0.7rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+.project__todo code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--accent);
+}
+
+.project__visual {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+}
+.project__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.7s var(--ease-out);
+}
+.project__visual:hover .project__img {
+  scale: 1.05;
+}
+.project__placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8rem;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--accent-project) 22%, transparent),
+      transparent 60%
+    ),
+    var(--bg-elev-2);
+}
+.project__placeholder-num {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-strong);
+}
+.project__placeholder-hint {
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+.project__placeholder-hint code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * CONTACT
+ * ─────────────────────────────────────────────────────────────────── */
+.contact {
+  position: relative;
+  z-index: 1; /* sits above the project stack, never under it */
+  background: var(--bg);
+}
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.contact__blurb {
+  margin-bottom: 2.4rem;
+}
+.contact__details {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin-bottom: 2rem;
+}
+.contact__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: border-color var(--dur-fast), background var(--dur-fast),
+    transform var(--dur-fast) var(--ease-out);
+}
+a.contact__row:hover {
+  border-color: var(--line);
+  background: var(--bg-elev);
+  transform: translateX(5px);
+}
+.contact__row-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.contact__row-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+.contact__row-value {
+  display: block;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+ * FOOTER
+ * ─────────────────────────────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-elev);
+}
+.footer__inner {
+  display: grid;
+  gap: 1.2rem;
+  padding-block: 3rem 2rem;
+}
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.footer__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.footer__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.footer__note {
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+}
+.footer__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+  color: var(--fg-subtle);
+}
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  transition: border-color var(--dur-fast), color var(--dur-fast);
+}
+.footer__top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * GRID SAFETY
+ *
+ * Grid and flex children default to min-width:auto, which means a wide
+ * child can push its own track past the viewport. Resetting it to 0 is
+ * what keeps every layout on this page from overflowing sideways.
+ * ══════════════════════════════════════════════════════════════════ */
+.hero__inner > *,
+.about__inner > *,
+.contact__grid > *,
+.project__card > *,
+.skills__grid > *,
+.timeline__list > * {
+  min-width: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+ * RESPONSIVE
+ * ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 980px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  /* Name first, artwork second. Putting the illustration above the
+     headline is what buried the name below the fold on the original
+     site — don't reintroduce it just because the screen is narrow. */
+  .hero__art-wrap {
+    order: 1;
+    max-width: 260px;
+    margin-inline: auto;
+    margin-top: 2.5rem;
+  }
+  .hero {
+    min-height: auto;
+    padding-block: calc(var(--nav-h) + 2rem) 5rem;
+  }
+  .hero__scroll {
+    display: none;
+  }
+  .about__inner,
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+  .about__visual {
+    max-width: 380px;
+  }
+  .project__card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .project__visual {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+  .project {
+    height: auto;
+    margin-bottom: 1.5rem;
+  }
+  .project__card {
+    position: relative;
+    top: auto !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__role {
+    font-size: var(--step-1);
+  }
+  .role__head {
+    flex-direction: column;
+  }
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
