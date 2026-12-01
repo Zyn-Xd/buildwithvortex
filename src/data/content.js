@@ -357,7 +357,7 @@ export const projects = [
       'A warm, appetising restaurant site built around the food. A hero with quick-jump categories for dishes, desserts, drinks, platters and snacks, a popular dishes carousel, search, an order basket and table reservations.',
     image: './projects/kindr.jpg',
     mobile: './projects/kindr-mobile.jpg',
-    link: 'https://kindrr.netlify.app',
+    link: 'https://kindrr-beige.vercel.app/',
   },
   {
     title: 'Meridian Helmets',
